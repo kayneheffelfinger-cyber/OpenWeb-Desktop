@@ -1,0 +1,53 @@
+{
+  "name": "openweb-desktop",
+  "version": "1.0.0",
+  "description": "A desktop link launcher with bookmarks and local history.",
+  "main": "src/main.js",
+  "author": "OpenWeb",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:linux-arm64": "electron-builder --linux AppImage deb --arm64",
+    "dist:linux-x64": "electron-builder --linux AppImage deb --x64",
+    "dist:windows": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "45.6.2",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.openweb.desktop",
+    "productName": "OpenWeb",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Network;WebBrowser;",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "productName": "OpenWeb Link Launcher"
+}
