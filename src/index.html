@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>OpenWeb</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header id="chrome" class="chrome">
+      <div class="tab-row">
+        <div class="brand-mark"><span class="brand-glyph">◉</span><span class="brand-name">OpenWeb</span></div>
+        <span class="mode-label">DESKTOP LINK LAUNCHER</span>
+        <span class="top-hint">Opens links in your default browser</span>
+      </div>
+
+      <div class="toolbar">
+        <form id="address-form" class="address-form">
+          <span class="address-lock" aria-hidden="true">⌁</span>
+          <input id="address" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or enter a website address">
+          <button id="bookmark-current" class="address-action" type="button" aria-label="Bookmark this link" title="Save this link">☆</button>
+          <button class="launch-button" type="submit">Open ↗</button>
+        </form>
+        <button class="icon-button history-button" id="history-button" aria-label="Open history" title="History">◷</button>
+      </div>
+
+      <div class="bookmark-strip" id="bookmark-strip" aria-label="Bookmarks"></div>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    </header>
+
+    <main id="internal-page" class="internal-page">
+      <section id="home-view" class="home-view">
+        <div class="home-content">
+          <div class="home-orbit"><span>◉</span></div>
+          <p class="eyebrow">YOUR SPACE ON THE WEB</p>
+          <h1>Where to next?</h1>
+          <p class="home-subtitle">Enter a website or search phrase. OpenWeb will hand it to your default browser.</p>
+          <form id="home-search-form" class="home-search">
+            <span>⌕</span>
+            <input id="home-search" type="text" placeholder="Search the web or enter a URL" aria-label="Search the web or enter a URL">
+            <button type="submit">Open ↗</button>
+          </form>
+          <div class="quick-links" id="quick-links">
+            <button class="quick-link" data-url="https://www.google.com"><span class="quick-icon">G</span><span>Google</span></button>
+            <button class="quick-link" data-url="https://www.wikipedia.org"><span class="quick-icon">W</span><span>Wikipedia</span></button>
+            <button class="quick-link" data-url="https://www.youtube.com"><span class="quick-icon">▶</span><span>YouTube</span></button>
+            <button class="quick-link" data-url="https://www.roblox.com"><span class="quick-icon">◇</span><span>Roblox</span></button>
+          </div>
+          <div class="home-lower">
+            <div class="home-section-heading"><div><span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently opened</h2></div><button id="open-history" class="text-button">View history <span>↗</span></button></div>
+            <div id="recent-list" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-view" class="history-view hidden">
+        <div class="history-content">
+          <div class="history-heading"><div><p class="eyebrow">YOUR RECENT LINKS</p><h1>History</h1><p class="home-subtitle">Links opened from OpenWeb on this device.</p></div><button id="clear-history" class="text-button danger-text">Clear history</button></div>
+          <div id="history-list" class="history-list"></div>
+          <button id="home-button" class="text-button">← Back to start page</button>
+        </div>
+      </section>
+    </main>
+    <div class="statusbar"><span id="status-text">Ready</span><span class="status-right"><span class="status-dot"></span> Uses your default browser</span></div>
+  </div>
+</body>
+</html>
